@@ -1,0 +1,5 @@
+{
+  "name": "PixelCloud",
+  "description": "A responsive photo gallery and media management application featuring album organization, smart collections, and media upload capabilities.",
+  "requestFramePermissions": []
+}
