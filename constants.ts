@@ -1,13 +1,23 @@
+/**
+ * Constantes e dados mock para o PixelCloud
+ * Usado como fallback quando o backend não está disponível
+ */
 import { MediaItem, Album, UploadFile } from './types';
 
+/**
+ * Dados do usuário atual (mock)
+ */
 export const CURRENT_USER = {
   name: "John Doe",
   type: "Conta Pro",
   avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuCffyvuPzDPzpBwLjC3Rphl0G02uLzcf_6X3VOSiMk5jsaYCDzzl63noDIs-pLcSgY5jY7FeRFznUcnW5lcUwot-XZyiPn4EGDJVx1Opb6ueBepWXQJgNFsh7lv6cyddITIbwuWzpyXDjmKCFtyd4-DZhDWf37Pb_GeZ2hIFmx-IT_K7LDf50WQ3KOqhyE43wd9iL2ClFR6tgBqCxmLM_VbqUAJanAlNxAuD7c2RykSZzmIEL6_k7ZJoKy31feOTNXzAAVCQk7Gwiwm"
 };
 
+/**
+ * Lista de mídias mock para demonstração
+ */
 export const MOCK_MEDIA: MediaItem[] = [
-  // Today
+  // Hoje
   {
     id: "1",
     url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhb8Fb1qQXmAk8CwH67wdeqjdNU-QiCNsats3v7mbtJvCm7EGFP-z9BnNtbyUlI7HiZmqZklyNIJ5Qe6veFa94vYcDD-DuwFPwZw2nLYv1evZxcYavjCU5MTai6htyMkQHuV6VFia-eFTY_3ENZiGg0Z7hAlUBioQDv9vAupoUFOrCffIILYbaxRPUa0n8JFdnX1wZHEtwu1mgqkQ_J-GQeQMyXseBPy5i6Xn5sXx6cBflgEwt4KSS8_Gk5CD3RF6Nidotj_RRJaxU",
@@ -82,14 +92,14 @@ export const MOCK_MEDIA: MediaItem[] = [
     type: "image",
     isFavorite: false,
     metadata: {
-        width: 6000,
-        height: 4000,
-        size: "24.2 MP",
-        iso: "100",
-        aperture: "f/1.8",
-        shutter: "1/200s",
-        camera: "Sony A7III",
-        lens: "FE 35mm f/1.8"
+      width: 6000,
+      height: 4000,
+      size: "24.2 MP",
+      iso: "100",
+      aperture: "f/1.8",
+      shutter: "1/200s",
+      camera: "Sony A7III",
+      lens: "FE 35mm f/1.8"
     }
   },
   {
@@ -101,18 +111,18 @@ export const MOCK_MEDIA: MediaItem[] = [
     group: "Setembro de 2023",
     type: "image",
     isFavorite: true,
-     metadata: {
-        width: 6000,
-        height: 4000,
-        size: "8.4 MB",
-        iso: "100",
-        aperture: "f/1.8",
-        shutter: "1/200s",
-        camera: "Sony A7III",
-        lens: "FE 35mm f/1.8"
+    metadata: {
+      width: 6000,
+      height: 4000,
+      size: "8.4 MB",
+      iso: "100",
+      aperture: "f/1.8",
+      shutter: "1/200s",
+      camera: "Sony A7III",
+      lens: "FE 35mm f/1.8"
     }
   },
-   {
+  {
     id: "9",
     url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDZ05wKQasOTjBYAFX5MHIJv6PE0BuLIdTIBx68kOfo_0NtmavJsump33eo6riV2xGQyP96PcX-AO0QIcyRvXMMBIJo0O59VLhuULQ7iqOZgXMf-WYjIuq8VI1lW1uog81At_jafuV2voIAJ15SucjMXv03rKu6xRieyfhgPwtD_vYoMtRncTbHBtkVVx8WFPdxvo14uR-SPNOoXPPnOYd5YwtWLRbnDJRFAPFq8t2UrBoxti3T86w1nuyzM4GsVYnT2LgS98ZMqlMW",
     thumbnailUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDZ05wKQasOTjBYAFX5MHIJv6PE0BuLIdTIBx68kOfo_0NtmavJsump33eo6riV2xGQyP96PcX-AO0QIcyRvXMMBIJo0O59VLhuULQ7iqOZgXMf-WYjIuq8VI1lW1uog81At_jafuV2voIAJ15SucjMXv03rKu6xRieyfhgPwtD_vYoMtRncTbHBtkVVx8WFPdxvo14uR-SPNOoXPPnOYd5YwtWLRbnDJRFAPFq8t2UrBoxti3T86w1nuyzM4GsVYnT2LgS98ZMqlMW",

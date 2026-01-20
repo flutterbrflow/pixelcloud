@@ -1,0 +1,68 @@
+# Configuração de roteamento para API PixelCloud
+# Arquivo .htaccess para Apache no NAS QNAP
+
+# Habilitar rewrite engine
+RewriteEngine On
+
+# Definir base para rewrite
+RewriteBase /pixelcloud/backend/
+
+# IMPORTANTE: Passar header Authorization para o PHP
+# O Apache/CGI remove este header por padrão
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Alternativa: usar RewriteRule para definir variável de ambiente
+RewriteCond %{HTTP:Authorization} ^(.*)$
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+# SOLUÇÃO OFICIAL: CGIPassAuth permite que Authorization header chegue aos scripts
+# Requer Apache 2.4.13 ou superior
+CGIPassAuth On
+
+# Permitir CORS para requisições OPTIONS
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+</IfModule>
+
+# Não reescrever arquivos e diretórios existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rotas da API
+
+# Autenticação
+RewriteRule ^api/auth/login$ api/auth/login.php [L,QSA]
+RewriteRule ^api/auth/registrar$ api/auth/registrar.php [L,QSA]
+RewriteRule ^api/auth/logout$ api/auth/logout.php [L,QSA]
+
+# Mídias
+RewriteRule ^api/midias$ api/midias/listar.php [L,QSA]
+RewriteRule ^api/midias/([0-9]+)$ api/midias/buscar.php?id=$1 [L,QSA]
+RewriteRule ^api/midias/([0-9]+)/favoritar$ api/midias/favoritar.php?id=$1 [L,QSA]
+
+# Álbuns
+RewriteRule ^api/albuns$ api/albuns/listar.php [L,QSA]
+RewriteRule ^api/albuns/([0-9]+)$ api/albuns/buscar.php?id=$1 [L,QSA]
+RewriteRule ^api/albuns/([0-9]+)/midias$ api/albuns/midias.php?id=$1 [L,QSA]
+
+# Upload
+RewriteRule ^api/upload$ api/upload/enviar.php [L,QSA]
+
+# Armazenamento
+RewriteRule ^api/armazenamento$ api/armazenamento.php [L,QSA]
+
+# Definir tipos MIME
+<IfModule mod_mime.c>
+    AddType application/json .json
+</IfModule>
+
+# Desabilitar listagem de diretórios
+Options -Indexes
+
+# Proteger arquivos sensíveis
+<FilesMatch "(^\.htaccess|\.php\.bak|\.sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

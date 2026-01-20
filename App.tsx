@@ -1,5 +1,10 @@
+/**
+ * Componente principal da aplicação PixelCloud
+ * Gerencia o roteamento, autenticação e layout base da aplicação
+ */
 import React from 'react';
 import { HashRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Gallery from './pages/Gallery';
@@ -8,24 +13,51 @@ import Albums from './pages/Albums';
 import Upload from './pages/Upload';
 import Login from './pages/Login';
 
+/**
+ * Componente de rota protegida
+ * Redireciona para login se não autenticado
+ */
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const { autenticado, carregando } = useAuth();
+
+    // Mostra loading enquanto verifica autenticação
+    if (carregando) {
+        return (
+            <div className="flex items-center justify-center h-screen bg-background-light">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="w-12 h-12 rounded-full border-4 border-primary border-t-transparent animate-spin" />
+                    <p className="text-slate-500 text-sm">Carregando...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // Redireciona para login se não autenticado
+    if (!autenticado) {
+        return <Navigate to="/login" replace />;
+    }
+
+    return <>{children}</>;
+};
+
+/**
+ * Layout principal da aplicação
+ * Renderiza a estrutura com Sidebar e Header para páginas protegidas
+ * @param children - Conteúdo da página a ser renderizado
+ */
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    // MediaView and Upload take over the full screen or overlay
     const location = useLocation();
-    
-    // MediaView is a true fullscreen overlay that shouldn't render sidebar/header
+
+    // MediaView usa tela cheia, não renderiza sidebar/header
     if (location.pathname.startsWith('/view')) {
         return <>{children}</>;
     }
-    
-    // Upload is an overlay but inside the app structure? 
-    // In our previous design it was a full screen overlay.
-    // If it's a route, let's keep it simple.
 
     return (
         <div className="flex h-screen w-full bg-background-light">
             <Sidebar />
             <div className="flex-1 flex flex-col h-full min-w-0 relative">
-                {/* Conditionally render Header based on route */}
+                {/* Header é ocultado na página de upload */}
                 {location.pathname !== '/upload' && <Header />}
                 {children}
             </div>
@@ -33,28 +65,36 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     );
 };
 
+/**
+ * Componente raiz da aplicação
+ * Define todas as rotas disponíveis no sistema
+ */
 const App: React.FC = () => {
     return (
-        <HashRouter>
-            <Routes>
-                {/* Public Route */}
-                <Route path="/login" element={<Login />} />
-                
-                {/* Protected Routes */}
-                <Route path="/*" element={
-                    <MainLayout>
-                        <Routes>
-                            <Route path="/" element={<Gallery />} />
-                            <Route path="/albums" element={<Albums />} />
-                            <Route path="/upload" element={<Upload />} />
-                            <Route path="/view/:id" element={<MediaView />} />
-                            {/* Redirect unknown routes to gallery */}
-                            <Route path="*" element={<Navigate to="/" replace />} />
-                        </Routes>
-                    </MainLayout>
-                } />
-            </Routes>
-        </HashRouter>
+        <AuthProvider>
+            <HashRouter>
+                <Routes>
+                    {/* Rota pública - Autenticação */}
+                    <Route path="/login" element={<Login />} />
+
+                    {/* Rotas protegidas - Requerem autenticação */}
+                    <Route path="/*" element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Routes>
+                                    <Route path="/" element={<Gallery />} />
+                                    <Route path="/albums" element={<Albums />} />
+                                    <Route path="/upload" element={<Upload />} />
+                                    <Route path="/view/:id" element={<MediaView />} />
+                                    {/* Redireciona rotas desconhecidas para a galeria */}
+                                    <Route path="*" element={<Navigate to="/" replace />} />
+                                </Routes>
+                            </MainLayout>
+                        </ProtectedRoute>
+                    } />
+                </Routes>
+            </HashRouter>
+        </AuthProvider>
     );
 };
 

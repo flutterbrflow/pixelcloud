@@ -7,18 +7,43 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependências
 node_modules
+
+# Build
 dist
 dist-ssr
-*.local
 
-# Editor directories and files
+# Arquivos locais e temporários
+*.local
+*.tmp
+*.temp
+
+# Editor e IDE
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Configuração do MCP (contém credenciais)
+.mcp.json
+
+# Uploads do backend (conteúdo do usuário)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Arquivos de teste/diagnóstico
+backend/api/upload/teste.php
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.production

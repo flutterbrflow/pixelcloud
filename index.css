@@ -1,0 +1,185 @@
+/**
+ * Estilos globais do PixelCloud
+ * Tailwind CSS v4 com configuração CSS-first
+ */
+
+@import "tailwindcss";
+
+/* Configuração de tema para Tailwind v4 */
+@theme {
+  /* Cores do tema mapeadas para variáveis CSS */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Cores customizadas do PixelCloud */
+  --color-surface-light: #ffffff;
+  --color-background-light: #f6f7f8;
+  --color-primary-dark: #157abd;
+
+  /* Cores do Slate */
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-850: #1e293b;
+  --color-slate-900: #0f172a;
+
+  /* Cores adicionais */
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-red-50: #fef2f2;
+  --color-red-600: #dc2626;
+
+  /* Raios de borda */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Fonte display */
+  --font-family-display: "Inter", sans-serif;
+
+  /* Sombras customizadas */
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Variáveis CSS do tema claro */
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1990e6;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1990e6;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #1990e6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #1990e6;
+}
+
+/* Variáveis CSS do tema escuro */
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #38bdf8;
+  --primary-foreground: #0f172a;
+  --secondary: #334155;
+  --secondary-foreground: #f8fafc;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --accent-foreground: #f8fafc;
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #64748b;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #64748b;
+}
+
+/* Estilos base */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", sans-serif;
+  }
+}
+
+/* Classes utilitárias customizadas para compatibilidade */
+@layer utilities {
+  .font-display {
+    font-family: "Inter", sans-serif;
+  }
+
+  .bg-surface-light {
+    background-color: #ffffff;
+  }
+
+  .bg-surface-light\/80 {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .bg-background-light {
+    background-color: #f6f7f8;
+  }
+
+  .bg-primary\/10 {
+    background-color: rgba(25, 144, 230, 0.1);
+  }
+
+  .text-primary {
+    color: var(--primary);
+  }
+
+  .shadow-blue-500\/20 {
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+  }
+
+  .hover\:border-primary:hover {
+    border-color: var(--primary);
+  }
+
+  .focus\:ring-primary\/50:focus {
+    box-shadow: 0 0 0 2px rgba(25, 144, 230, 0.5);
+  }
+
+  .group-focus-within\:text-primary:is(:where(.group):focus-within *) {
+    color: var(--primary);
+  }
+
+  .fill-1 {
+    font-variation-settings: 'FILL' 1;
+  }
+}
